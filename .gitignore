@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.env
+
+# Go
+go-portal/portal
+go-portal/.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

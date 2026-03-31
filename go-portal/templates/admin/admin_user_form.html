@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portal – {{.FormTitle}}</title>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous"/>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-sm navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/dashboard">🎓 Portal</a>
+    <div class="d-flex align-items-center gap-3">
+      <a class="btn btn-outline-light btn-sm" href="/admin/users">Users</a>
+      <a class="btn btn-outline-light btn-sm" href="/admin/logs">Logs</a>
+      <span class="text-light small">{{.User.Username}}</span>
+      <a class="btn btn-outline-light btn-sm" href="/logout">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-4">
+  <div class="d-flex align-items-center mb-3 gap-2">
+    <a href="/admin/users" class="btn btn-outline-secondary btn-sm">← Back</a>
+    <h5 class="mb-0">{{.FormTitle}}</h5>
+  </div>
+
+  {{if .Error}}
+    <div class="alert alert-danger py-2">{{.Error}}</div>
+  {{end}}
+
+  {{$form := .Form}}
+  {{$isNew := .IsNew}}
+
+  <div class="card shadow-sm" style="max-width:500px">
+    <div class="card-body p-4">
+      {{if $isNew}}
+        <form method="POST" action="/admin/users">
+      {{else}}
+        <form method="POST" action="/admin/users/{{index $form "id"}}/edit">
+      {{end}}
+
+        <div class="mb-3">
+          <label class="form-label" for="username">Username <span class="text-danger">*</span></label>
+          <input class="form-control" type="text" id="username" name="username"
+                 value="{{index $form "username"}}" required/>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-control" type="email" id="email" name="email"
+                 value="{{index $form "email"}}"/>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="password">
+            Password{{if not $isNew}} <span class="text-muted">(leave blank to keep unchanged)</span>{{end}}
+            {{if $isNew}}<span class="text-danger">*</span>{{end}}
+          </label>
+          <input class="form-control" type="password" id="password" name="password"
+                 {{if $isNew}}required{{end}} autocomplete="new-password"/>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="role">Role <span class="text-danger">*</span></label>
+          <select class="form-select" id="role" name="role" required>
+            <option value="user"  {{if eq (index $form "role") "user" }}selected{{end}}>User</option>
+            <option value="admin" {{if eq (index $form "role") "admin"}}selected{{end}}>Admin</option>
+          </select>
+        </div>
+
+        <div class="mb-3 form-check">
+          <input class="form-check-input" type="checkbox" id="is_active" name="is_active" value="1"
+                 {{if index $form "is_active"}}checked{{end}}/>
+          <label class="form-check-label" for="is_active">Active</label>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary" type="submit">Save</button>
+          <a class="btn btn-outline-secondary" href="/admin/users">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
